@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Extraordinario Futbolistas</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="shell">
+    <section class="hero">
+      <div>
+        <p class="eyebrow">Acceso público</p>
+        <h1>Futbolistas</h1>
+        <p class="lede">Entra solo con un nombre, crea tus propios jugadores y solo tú podrás editarlos o borrarlos. El usuario <strong>admin</strong> usa contraseña.</p>
+      </div>
+      <div class="status-card">
+        <span class="status-dot" id="statusDot"></span>
+        <div>
+          <strong id="statusText">Desconectado</strong>
+          <p id="statusDetail">Sin sesión activa</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel auth-panel" id="authPanel">
+      <div class="panel-header">
+        <h2>Entrar</h2>
+      </div>
+
+      <form id="loginForm" class="form auth-form">
+        <label>
+          <span>Nombre de usuario</span>
+          <input id="loginUsername" type="text" placeholder="ana, pablo, admin" autocomplete="username" required />
+        </label>
+        <label>
+          <span>Contraseña de admin</span>
+          <input id="loginPassword" type="password" placeholder="solo si entras como admin" autocomplete="current-password" />
+        </label>
+        <button class="primary-btn full-width" type="submit" id="loginBtn">Entrar</button>
+      </form>
+
+      <p class="note">Los usuarios normales no usan contraseña. El sistema creará tu usuario si no existe.</p>
+    </section>
+
+    <section class="app hidden" id="appPanel">
+      <div class="session-bar">
+        <div>
+          <strong id="sessionName">Usuario</strong>
+          <span class="session-role" id="sessionRole">USER</span>
+        </div>
+        <button type="button" class="ghost-btn" id="logoutBtn">Salir</button>
+      </div>
+
+      <section class="grid">
+        <article class="panel form-panel">
+          <div class="panel-header">
+            <h2 id="formTitle">Nuevo futbolista</h2>
+            <button type="button" class="ghost-btn" id="resetBtn">Limpiar</button>
+          </div>
+
+          <form id="futbolistaForm" class="form">
+            <input type="hidden" id="id" />
+            <label>
+              <span>Nombre</span>
+              <input id="nombre" type="text" placeholder="Lionel Messi" required />
+            </label>
+            <label>
+              <span>Nacionalidad</span>
+              <input id="nacionalidad" type="text" placeholder="Argentina" required />
+            </label>
+            <label>
+              <span>Edad</span>
+              <input id="edad" type="number" min="1" placeholder="38" required />
+            </label>
+            <label>
+              <span>Goles</span>
+              <input id="goles" type="number" min="0" placeholder="843" required />
+            </label>
+            <label class="full-width">
+              <span>Equipos</span>
+              <textarea id="equipos" rows="4" placeholder="Barcelona, PSG, Inter Miami" required></textarea>
+            </label>
+            <button class="primary-btn full-width" type="submit" id="submitBtn">Guardar futbolista</button>
+          </form>
+        </article>
+
+        <article class="panel list-panel">
+          <div class="panel-header">
+            <h2>Registro</h2>
+            <span class="count-pill" id="countPill">0 futbolistas</span>
+          </div>
+          <div id="message" class="message hidden"></div>
+          <div id="cards" class="cards"></div>
+        </article>
+      </section>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

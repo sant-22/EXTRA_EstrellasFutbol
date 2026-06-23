@@ -1,0 +1,24 @@
+Crear un proyecto usando patrones 
+Tema : Estrella de futbol 
+> 5 Campos
++> # Goles
++> Nacionalidad
++> Edad
++> Equipos
+
+//
+
+> backend Spring boot
+> CRUD básico 
+> frontend
+
+//
+
+Entregar :
+
++> Repo front
++> Repo back
++> URL front
++> URL back
+
+// Debe ser funcional
